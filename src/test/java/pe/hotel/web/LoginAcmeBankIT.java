@@ -11,6 +11,7 @@ import java.nio.file.Paths;
 import java.time.Duration;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class LoginAcmeBankIT {
 
@@ -52,5 +53,11 @@ class LoginAcmeBankIT {
     @Test
     void configuracionCorrecta() {
         assertNotNull(driver.getTitle());
+    }
+
+    @Test
+    void escenario1_loginExitoso() {
+        ingresar("admin", "12345");
+        assertEquals("Bienvenido, admin", textoMensaje());
     }
 }
