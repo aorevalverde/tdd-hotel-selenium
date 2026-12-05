@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>ACME Bank - Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 350px;
+            box-shadow: 0 0 10px #aaa;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #1976d2;
+            border: none;
+            color: white;
+            font-size: 17px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0f4fa3;
+        }
+
+        .mensaje {
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .error {
+            color: #d32f2f;
+        }
+
+        .success {
+            color: #388e3c;
+        }
+    </style>
+
+    <script>
+        function login() {
+            const user = document.getElementById("username").value.trim();
+            const pass = document.getElementById("password").value.trim();
+            const msg = document.getElementById("mensaje");
+
+            if (user === "" || pass === "") {
+                msg.className = "mensaje error";
+                msg.textContent = "Todos los campos son obligatorios";
+                return;
+            }
+
+            if (user === "admin" && pass === "12345") {
+                msg.className = "mensaje success";
+                msg.textContent = "Bienvenido, admin";
+            } else {
+                msg.className = "mensaje error";
+                msg.textContent = "Credenciales inválidas";
+            }
+        }
+    </script>
+</head>
+
+<body>
+<div class="container">
+    <h2>ACME Bank - Login</h2>
+
+    <input type="text" id="username" name="username" placeholder="Usuario">
+
+    <input type="password" id="password" name="password" placeholder="Contraseña">
+
+    <button id="loginBtn" onclick="login()">Iniciar Sesión</button>
+
+    <div id="mensaje" class="mensaje"></div>
+</div>
+</body>
+</html>
