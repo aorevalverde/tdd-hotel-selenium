@@ -60,4 +60,10 @@ class LoginAcmeBankIT {
         ingresar("admin", "12345");
         assertEquals("Bienvenido, admin", textoMensaje());
     }
+
+    @Test
+    void escenario2_credencialesInvalidas() {
+        ingresar("usuario_falso", "clave_falsa");
+        assertEquals("Credenciales inválidas", textoMensaje());
+    }
 }
