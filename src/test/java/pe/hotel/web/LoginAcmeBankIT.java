@@ -13,6 +13,8 @@ import java.time.Duration;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import org.junit.jupiter.api.AfterAll;
+
 class LoginAcmeBankIT {
 
     private static final By CAJA_USUARIO = By.id("username");
@@ -71,5 +73,12 @@ class LoginAcmeBankIT {
     void escenario3_camposVacios() {
         ingresar("", "");
         assertEquals("Todos los campos son obligatorios", textoMensaje());
+    }
+
+    @AfterAll
+    static void cerrarNavegador() {
+        if (driver != null) {
+            driver.quit();
+        }
     }
 }
