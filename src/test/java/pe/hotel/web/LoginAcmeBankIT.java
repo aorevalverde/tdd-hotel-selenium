@@ -66,4 +66,10 @@ class LoginAcmeBankIT {
         ingresar("usuario_falso", "clave_falsa");
         assertEquals("Credenciales inválidas", textoMensaje());
     }
+
+    @Test
+    void escenario3_camposVacios() {
+        ingresar("", "");
+        assertEquals("Todos los campos son obligatorios", textoMensaje());
+    }
 }
